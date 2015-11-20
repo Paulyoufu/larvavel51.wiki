@@ -53,13 +53,3 @@ $article->title='my first title’;
  $article->published_at=Carbon\Carbon::now()
 
 
-article类中就有以下字段
-$article->toArray();
- $first=App\Article::find(1);
-$first->title='Update'
-$first->save();
-查询 $second=App\Article::where('content','=','content')->get()
-**提交表单**
->>> $article=App\Article::create(['title'=>'Second Title','content'=>'Second Content','published_at'=>Carbon\Carbon::now()]);
-**更新表中title字段**
-$article->update(['title'=>'chage title']);  
