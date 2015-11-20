@@ -1,7 +1,7 @@
 Welcome to the larvavel51 wiki!
  install
  curl -sS https://getcomposer.org/installer | php
-#!/usr/bin/env php
+!/usr/bin/env php
 
 
 
@@ -49,6 +49,40 @@ $article->title='my first title’;
  $first->title='Update'
 $first->save();
 查询 $second=App\Article::where('content','=','content')->get()
-487220.png
+
 提交表单
 >>> $article=App\Article::create(['title'=>'Second Title','content'=>'Second Content','published_at'=>Carbon\Carbon::now()]);
+视图views  所在目录 ../resources/views/yourview
+**第8节课**
+**以前的内容复习**
+@foreach($articles as $article) @endforeach
+$article = Article::findOrFail($id); 超出范围会有提示
+ abort(404);显示错误页
+第9节 
+**添加form命令**
+ composer require illuminate/html
+**配置文件**
+在app/config.php  找到数providers 最后一行添加
+Illuminate\Html\HtmlServiceProvider::class,
+在aliases 添加 'Form' => Illuminate\Html\FormFacade::class, 
+**form表单的语句**
+ {!! Form::open() !!}
+{!! Form::text('name') !!} input
+ {!! Form::close() !!}
+{!! Form::text('name',null,['class'=>'form']) !!}
+dd($request->all());//测试提交数据
+$articles = Article::latest()->get();//将最新的文章放在最前面
+dd($article->created_at->diffForHumans());//显示多少天之前
+scopeYourFunctionName  在类中写方法 
+**第11节**
+**创建request**
+ php artisan make:request CreatEArticleRequest
+**authorize方法说明 ** 1发表的文章不能2来编辑
+rules 放在控制器store方法里作参数Requests\CreateArticleRequest $request
+@if($error->any()) <!--有错误输出给变 给用户看-->
+<div class="list-group">
+    @foreach($errors->all() as $error)
+        <li class="list-group-item list-group item-danger">
+            {{ $error }}
+        </li>
+</div>
