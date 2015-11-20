@@ -1,18 +1,11 @@
 Welcome to the larvavel51 wiki!
- install
+**larvavel install**
  curl -sS https://getcomposer.org/installer | php
 !/usr/bin/env php
-
-
-
  composer create-project laravel/laravel larvavel5
-
-
  mv composer.phar /usr/local/bin/composer
-
+**开启服务器**
 php artisan serve
-
-
 **创建controllor**
  php artisan make:controller SitesController
 
