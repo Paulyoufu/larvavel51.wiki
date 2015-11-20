@@ -1,6 +1,6 @@
 **安装**
- curl -sS https://getcomposer.org/installer | php
-#!/usr/bin/env php
+ curl -sS https://getcomposer.org/installer | php#!/usr/bin/env php
+
 
 
 **创建项目**
@@ -63,13 +63,3 @@ $first->save();
 >>> $article=App\Article::create(['title'=>'Second Title','content'=>'Second Content','published_at'=>Carbon\Carbon::now()]);
 **更新表中title字段**
 $article->update(['title'=>'chage title']);  
-解决第8节课问题   清空mysql数据库user表中password字段为空
-模板扩展
-@extends(‘app’）
-@section(‘content’)
-@stop
-视图views  所在目录 ../resources/views/yourview
-路由  控制器  视图
-@foreach($articles as $article) @endforeach
-$article = Article::findOrFail($id); 超出范围会有提示
- abort(404);显示错误页
