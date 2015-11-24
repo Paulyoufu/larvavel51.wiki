@@ -2,6 +2,7 @@
 return view(‘site.about’)->with(‘name’,$name);
 在视图这样写<?php= $name ?>或者 {{ $name }}
 转意{!!  $name !!}
+<br>
 **2 多个变量传递**
 **方法1**
 return view(‘site.about’)->with([‘name’=>’n1’,’age’=>’21’);
