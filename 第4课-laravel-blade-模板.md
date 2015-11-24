@@ -1,4 +1,5 @@
 app.blade.php ====layout
+**1模板**
 <!doctype html>
 <html lang="en">
 <head>
@@ -11,13 +12,14 @@ app.blade.php ====layout
      @yield("foot")
 </body>
 </html>
-内容页
+**2内容页**
 @extends('app’)//继承app母板
 @section('content’) // @yield("content")  
 @stop
-创建路由
+**创建步骤**
+**1创建路由**
 Route::get('contact','SitesController@contact’);
-创建控制器
+**2创建控制器**
 public function contact()
 {
     $first='<span style="color:green">Jelly</span>';
