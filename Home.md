@@ -1,55 +1,14 @@
-**安装**
+1 laravel安装
  curl -sS https://getcomposer.org/installer | php#!/usr/bin/env php
+2 中国服务器
+composer config -g repositories.packagist composer http://packagist.phpcomposer.com
 
-
-
-**创建项目**
+3创建项目
  composer create-project laravel/laravel larvavel5
- mv composer.phar /usr/local/bin/composer
+ 把composer 放到全局  mv composer.phar /usr/local/bin/composer
 
-
-**开启服务器8000端口**
-php artisan serve
-
-
-**创建controllor**
-在../app/http/controller/
- php artisan make:controller SitesController
-
-路由 在../Http/routers.php ArticlesController为控制器 index为控制器里的方法
- Route::get(‘/articles’,”ArticlesController@index’);
-
-**创建空的控制器**
-php artisan make:controller TestController —plain 
-
-**创建数据库**
-php artisan migrate
-创建数据库选择字符集 utf8_unicode_ci
-**配置 mamp**
-在../App/Config/database.php 下找到 mysql数组 最后一行
-'unix_socket'   => '/Applications/MAMP/tmp/mysql/mysql.sock’,
-
-**在数据库中创建表**
- php artisan make:migration create_articles_table --create=articles
-**向表里添加字段**
-php artisan make:migration add_into_column_to_articles --table=articles
-
-**引入包**
-composer require doctrine/dbal
-
-第7节课
-**1创建数据模型**
-php artisan make:model Article
-
-
-**2进入命令行**
-php artisan tinker
-
-**3 创建article类**
- $article=new App\Article;
-
-**4 创建字段**
-$article->title='my first title’;
- $article->published_at=Carbon\Carbon::now()
+4开启服务器8000端口
+第一种方法 php artisan serve
+第二种方法 php -s localhost:8888 -t public
 
 
